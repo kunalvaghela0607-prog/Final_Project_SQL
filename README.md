@@ -66,12 +66,6 @@ flowchart LR
 
 📥 **Download:** click **Code**, then **Download ZIP** on this repository, and extract it.
 
-💻 **MySQL Command Line:** log in, then run the script using your own file path.
-
-```sql
-SOURCE C:/path/to/university_project.sql;
-```
-
 🌐 **phpMyAdmin (XAMPP):** in the XAMPP Control Panel, start Apache and MySQL, then click **Admin** next to MySQL. Click **Import**, choose `university_project.sql`, then click **Import** or **Go**.
 
 > [!WARNING]
@@ -460,14 +454,32 @@ FROM STUDENTS_TABLE;
 
 ## 👤 Author
 
-👨‍💻 **Kunal Vaghela**
+```text
+mysql> SELECT developer FROM project;
 
-## 🙏 Acknowledgements
+██╗  ██╗██╗   ██╗███╗   ██╗ █████╗ ██╗
+██║ ██╔╝██║   ██║████╗  ██║██╔══██╗██║
+█████╔╝ ██║   ██║██╔██╗ ██║███████║██║
+██╔═██╗ ██║   ██║██║╚██╗██║██╔══██║██║
+██║  ██╗╚██████╔╝██║ ╚████║██║  ██║███████╗
+╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝
+██╗   ██╗ █████╗  ██████╗ ██╗  ██╗███████╗██╗      █████╗
+██║   ██║██╔══██╗██╔════╝ ██║  ██║██╔════╝██║     ██╔══██╗
+██║   ██║███████║██║  ███╗███████║█████╗  ██║     ███████║
+╚██╗ ██╔╝██╔══██║██║   ██║██╔══██║██╔══╝  ██║     ██╔══██║
+ ╚████╔╝ ██║  ██║╚██████╔╝██║  ██║███████╗███████╗██║  ██║
+  ╚═══╝  ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝
+```
 
-- Project brief: Red & White Skill Education
-- Code and README prepared with help from Claude (AI)
+<h3 align="center">⚡ <b>Kunal Vaghela</b> ⚡</h3>
+<p align="center"><i>Turning tables into answers, one query at a time.</i></p>
 
 ```text
-mysql> EXIT;
-Bye
+mysql> SELECT * FROM developer\G
+   name: Kunal Vaghela
+   role: Developer
+project: University Course Management System
+ skills: SQL, MySQL
+1 row in set
 ```
+
