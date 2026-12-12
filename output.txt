@@ -1,0 +1,523 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql>
+mysql>
+mysql>
+mysql> CREATE DATABASE University_db;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> USE University_db;
+Database changed
+mysql>
+mysql> -- TABLES
+mysql>
+mysql> CREATE TABLE DEPARTMENTS_TABLE (
+    ->   Department_ID INT PRIMARY KEY,
+    ->   DEPARTMENTS_NAME VARCHAR(32) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> CREATE TABLE STUDENTS_TABLE (
+    ->   Student_ID INT PRIMARY KEY,
+    ->   FIRST_NAME VARCHAR(50) NOT NULL,
+    ->   LAST_NAME VARCHAR(50) NOT NULL,
+    ->   Email VARCHAR(50) NOT NULL,
+    ->   Birth_Date DATE,
+    ->   Enrollment_Date DATE
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> CREATE TABLE Course_TABLE (
+    ->   Course_Id INT PRIMARY KEY,
+    ->   Course_Name VARCHAR(90) NOT NULL,
+    ->   Department_ID INT NOT NULL,
+    ->   Credits INT NOT NULL,
+    ->   FOREIGN KEY (Department_ID) REFERENCES DEPARTMENTS_TABLE(Department_ID)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE Instructors_Table (
+    ->   Instructor_ID INT AUTO_INCREMENT PRIMARY KEY,
+    ->   First_Name VARCHAR(50) NOT NULL,
+    ->   LAST_NAME VARCHAR(50) NOT NULL,
+    ->   Email VARCHAR(50) NOT NULL,
+    ->   Department_ID INT NOT NULL,
+    ->   Salary INT,
+    ->   FOREIGN KEY (Department_ID) REFERENCES DEPARTMENTS_TABLE(Department_ID)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE ENROLLMENTS_TABLE (
+    ->   ENROLLMENTS_ID INT AUTO_INCREMENT PRIMARY KEY,
+    ->   Student_ID INT NOT NULL,
+    ->   Course_Id INT NOT NULL,
+    ->   Enrollment_Date DATE,
+    ->   FOREIGN KEY (Student_ID) REFERENCES STUDENTS_TABLE(Student_ID),
+    ->   FOREIGN KEY (Course_Id) REFERENCES Course_TABLE(Course_Id)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- DATA
+mysql>
+mysql> INSERT INTO DEPARTMENTS_TABLE VALUES
+    -> (1, 'Computer Science'),
+    -> (2, 'Mathematics');
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO STUDENTS_TABLE VALUES
+    -> (1, 'John', 'Doe', 'john.doe@email.com', '2000-01-15', '2022-08-01'),
+    -> (2, 'Jane', 'Smith', 'jane.smith@email.com', '1999-05-25', '2021-08-01'),
+    -> (3, 'Ravi', 'Patel', 'ravi.patel@email.com', '2004-03-10', '2023-08-01'),
+    -> (4, 'Amit', 'Shah', 'amit.shah@email.com', '2003-02-11', '2022-08-01'),
+    -> (5, 'Neha', 'Mehta', 'neha.mehta@email.com', '2003-04-22', '2022-08-01'),
+    -> (6, 'Karan', 'Joshi', 'karan.joshi@email.com', '2003-06-05', '2022-08-01'),
+    -> (7, 'Priya', 'Desai', 'priya.desai@email.com', '2003-07-19', '2022-08-01'),
+    -> (8, 'Rahul', 'Vyas', 'rahul.vyas@email.com', '2003-09-30', '2022-08-01'),
+    -> (9, 'Sneha', 'Trivedi', 'sneha.trivedi@email.com', '2004-01-08', '2022-08-01'),
+    -> (10, 'Jay', 'Bhatt', 'jay.bhatt@email.com', '2004-03-14', '2022-08-01'),
+    -> (11, 'Pooja', 'Dave', 'pooja.dave@email.com', '2004-05-27', '2022-08-01'),
+    -> (12, 'Vivek', 'Raval', 'vivek.raval@email.com', '2004-08-16', '2022-08-01');
+Query OK, 12 rows affected (0.00 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO Course_TABLE VALUES
+    -> (101, 'Introduction to SQL', 1, 3),
+    -> (102, 'Data Structures', 2, 4);
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO Instructors_Table VALUES
+    -> (1, 'Alice', 'Johnson', 'alice.johnson@univ.com', 1, 80000),
+    -> (2, 'Bob', 'Lee', 'bob.lee@univ.com', 2, 75000);
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO ENROLLMENTS_TABLE VALUES
+    -> (1, 1, 101, '2022-08-01'),
+    -> (2, 2, 102, '2021-08-01'),
+    -> (3, 3, 101, '2023-08-01'),
+    -> (4, 3, 102, '2023-08-01'),
+    -> (5, 4, 101, '2022-08-01'),
+    -> (6, 5, 101, '2022-08-01'),
+    -> (7, 6, 101, '2022-08-01'),
+    -> (8, 7, 101, '2022-08-01'),
+    -> (9, 8, 101, '2022-08-01'),
+    -> (10, 9, 101, '2022-08-01'),
+    -> (11, 10, 101, '2022-08-01'),
+    -> (12, 11, 101, '2022-08-01'),
+    -> (13, 12, 101, '2022-08-01');
+Query OK, 13 rows affected (0.00 sec)
+Records: 13  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- QUERY 1: CRUD on all tables (uses test rows, so real data stays safe)
+mysql>
+mysql> -- Create
+mysql> INSERT INTO DEPARTMENTS_TABLE VALUES (99, 'Test Dept');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO STUDENTS_TABLE VALUES (99, 'Test', 'Student', 'test@email.com', '2005-01-01', '2024-08-01');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Course_TABLE VALUES (999, 'Test Course', 99, 2);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO Instructors_Table VALUES (99, 'Test', 'Teacher', 'teacher@univ.com', 99, 50000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO ENROLLMENTS_TABLE VALUES (99, 99, 999, '2024-08-01');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>
+mysql> -- Read
+mysql> SELECT * FROM DEPARTMENTS_TABLE;
++---------------+------------------+
+| Department_ID | DEPARTMENTS_NAME |
++---------------+------------------+
+|             1 | Computer Science |
+|             2 | Mathematics      |
+|            99 | Test Dept        |
++---------------+------------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUDENTS_TABLE;
++------------+------------+-----------+-------------------------+------------+-----------------+
+| Student_ID | FIRST_NAME | LAST_NAME | Email                   | Birth_Date | Enrollment_Date |
++------------+------------+-----------+-------------------------+------------+-----------------+
+|          1 | John       | Doe       | john.doe@email.com      | 2000-01-15 | 2022-08-01      |
+|          2 | Jane       | Smith     | jane.smith@email.com    | 1999-05-25 | 2021-08-01      |
+|          3 | Ravi       | Patel     | ravi.patel@email.com    | 2004-03-10 | 2023-08-01      |
+|          4 | Amit       | Shah      | amit.shah@email.com     | 2003-02-11 | 2022-08-01      |
+|          5 | Neha       | Mehta     | neha.mehta@email.com    | 2003-04-22 | 2022-08-01      |
+|          6 | Karan      | Joshi     | karan.joshi@email.com   | 2003-06-05 | 2022-08-01      |
+|          7 | Priya      | Desai     | priya.desai@email.com   | 2003-07-19 | 2022-08-01      |
+|          8 | Rahul      | Vyas      | rahul.vyas@email.com    | 2003-09-30 | 2022-08-01      |
+|          9 | Sneha      | Trivedi   | sneha.trivedi@email.com | 2004-01-08 | 2022-08-01      |
+|         10 | Jay        | Bhatt     | jay.bhatt@email.com     | 2004-03-14 | 2022-08-01      |
+|         11 | Pooja      | Dave      | pooja.dave@email.com    | 2004-05-27 | 2022-08-01      |
+|         12 | Vivek      | Raval     | vivek.raval@email.com   | 2004-08-16 | 2022-08-01      |
+|         99 | Test       | Student   | test@email.com          | 2005-01-01 | 2024-08-01      |
++------------+------------+-----------+-------------------------+------------+-----------------+
+13 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Course_TABLE;
++-----------+---------------------+---------------+---------+
+| Course_Id | Course_Name         | Department_ID | Credits |
++-----------+---------------------+---------------+---------+
+|       101 | Introduction to SQL |             1 |       3 |
+|       102 | Data Structures     |             2 |       4 |
+|       999 | Test Course         |            99 |       2 |
++-----------+---------------------+---------------+---------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Instructors_Table;
++---------------+------------+-----------+------------------------+---------------+--------+
+| Instructor_ID | First_Name | LAST_NAME | Email                  | Department_ID | Salary |
++---------------+------------+-----------+------------------------+---------------+--------+
+|             1 | Alice      | Johnson   | alice.johnson@univ.com |             1 |  80000 |
+|             2 | Bob        | Lee       | bob.lee@univ.com       |             2 |  75000 |
+|            99 | Test       | Teacher   | teacher@univ.com       |            99 |  50000 |
++---------------+------------+-----------+------------------------+---------------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM ENROLLMENTS_TABLE;
++----------------+------------+-----------+-----------------+
+| ENROLLMENTS_ID | Student_ID | Course_Id | Enrollment_Date |
++----------------+------------+-----------+-----------------+
+|              1 |          1 |       101 | 2022-08-01      |
+|              2 |          2 |       102 | 2021-08-01      |
+|              3 |          3 |       101 | 2023-08-01      |
+|              4 |          3 |       102 | 2023-08-01      |
+|              5 |          4 |       101 | 2022-08-01      |
+|              6 |          5 |       101 | 2022-08-01      |
+|              7 |          6 |       101 | 2022-08-01      |
+|              8 |          7 |       101 | 2022-08-01      |
+|              9 |          8 |       101 | 2022-08-01      |
+|             10 |          9 |       101 | 2022-08-01      |
+|             11 |         10 |       101 | 2022-08-01      |
+|             12 |         11 |       101 | 2022-08-01      |
+|             13 |         12 |       101 | 2022-08-01      |
+|             99 |         99 |       999 | 2024-08-01      |
++----------------+------------+-----------+-----------------+
+14 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Update
+mysql> UPDATE DEPARTMENTS_TABLE SET DEPARTMENTS_NAME = 'Science' WHERE Department_ID = 99;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE STUDENTS_TABLE SET Email = 'new@email.com' WHERE Student_ID = 99;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE Course_TABLE SET Credits = 5 WHERE Course_Id = 999;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE Instructors_Table SET Salary = 55000 WHERE Instructor_ID = 99;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE ENROLLMENTS_TABLE SET Enrollment_Date = '2025-01-01' WHERE ENROLLMENTS_ID = 99;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- Delete (child rows first, because of foreign keys)
+mysql> DELETE FROM ENROLLMENTS_TABLE WHERE ENROLLMENTS_ID = 99;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> DELETE FROM Instructors_Table WHERE Instructor_ID = 99;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> DELETE FROM Course_TABLE WHERE Course_Id = 999;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> DELETE FROM STUDENTS_TABLE WHERE Student_ID = 99;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> DELETE FROM DEPARTMENTS_TABLE WHERE Department_ID = 99;
+Query OK, 1 row affected (0.00 sec)
+
+mysql>
+mysql> -- QUERY 2:
+mysql>
+mysql> SELECT * FROM STUDENTS_TABLE
+    -> WHERE YEAR(Enrollment_Date) > 2022;
++------------+------------+-----------+----------------------+------------+-----------------+
+| Student_ID | FIRST_NAME | LAST_NAME | Email                | Birth_Date | Enrollment_Date |
++------------+------------+-----------+----------------------+------------+-----------------+
+|          3 | Ravi       | Patel     | ravi.patel@email.com | 2004-03-10 | 2023-08-01      |
++------------+------------+-----------+----------------------+------------+-----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 3:
+mysql>
+mysql> SELECT c.Course_Id, c.Course_Name
+    -> FROM Course_TABLE c
+    -> JOIN DEPARTMENTS_TABLE d ON c.Department_ID = d.Department_ID
+    -> WHERE d.DEPARTMENTS_NAME = 'Mathematics'
+    -> LIMIT 5;
++-----------+-----------------+
+| Course_Id | Course_Name     |
++-----------+-----------------+
+|       102 | Data Structures |
++-----------+-----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 4:
+mysql>
+mysql> SELECT Course_Id, COUNT(*) AS Total_Students
+    -> FROM ENROLLMENTS_TABLE
+    -> GROUP BY Course_Id
+    -> HAVING COUNT(*) > 5;
++-----------+----------------+
+| Course_Id | Total_Students |
++-----------+----------------+
+|       101 |             11 |
++-----------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 5:
+mysql> SELECT s.Student_ID, s.FIRST_NAME, s.LAST_NAME
+    -> FROM STUDENTS_TABLE s
+    -> JOIN ENROLLMENTS_TABLE e ON s.Student_ID = e.Student_ID
+    -> JOIN Course_TABLE c ON e.Course_Id = c.Course_Id
+    -> WHERE c.Course_Name IN ('Introduction to SQL', 'Data Structures')
+    -> GROUP BY s.Student_ID, s.FIRST_NAME, s.LAST_NAME
+    -> HAVING COUNT(DISTINCT c.Course_Id) = 2;
++------------+------------+-----------+
+| Student_ID | FIRST_NAME | LAST_NAME |
++------------+------------+-----------+
+|          3 | Ravi       | Patel     |
++------------+------------+-----------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 6:
+mysql> SELECT DISTINCT s.Student_ID, s.FIRST_NAME, s.LAST_NAME
+    -> FROM STUDENTS_TABLE s
+    -> JOIN ENROLLMENTS_TABLE e ON s.Student_ID = e.Student_ID
+    -> JOIN Course_TABLE c ON e.Course_Id = c.Course_Id
+    -> WHERE c.Course_Name IN ('Introduction to SQL', 'Data Structures');
++------------+------------+-----------+
+| Student_ID | FIRST_NAME | LAST_NAME |
++------------+------------+-----------+
+|          1 | John       | Doe       |
+|          3 | Ravi       | Patel     |
+|          4 | Amit       | Shah      |
+|          5 | Neha       | Mehta     |
+|          6 | Karan      | Joshi     |
+|          7 | Priya      | Desai     |
+|          8 | Rahul      | Vyas      |
+|          9 | Sneha      | Trivedi   |
+|         10 | Jay        | Bhatt     |
+|         11 | Pooja      | Dave      |
+|         12 | Vivek      | Raval     |
+|          2 | Jane       | Smith     |
++------------+------------+-----------+
+12 rows in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 7:
+mysql> SELECT AVG(Credits) AS Average_Credits
+    -> FROM Course_TABLE;
++-----------------+
+| Average_Credits |
++-----------------+
+|          3.5000 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 8:
+mysql> SELECT MAX(i.Salary) AS Max_Salary
+    -> FROM Instructors_Table i
+    -> JOIN DEPARTMENTS_TABLE d ON i.Department_ID = d.Department_ID
+    -> WHERE d.DEPARTMENTS_NAME = 'Computer Science';
++------------+
+| Max_Salary |
++------------+
+|      80000 |
++------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 9:
+mysql> SELECT d.DEPARTMENTS_NAME, COUNT(DISTINCT e.Student_ID) AS Total_Students
+    -> FROM DEPARTMENTS_TABLE d
+    -> LEFT JOIN Course_TABLE c ON d.Department_ID = c.Department_ID
+    -> LEFT JOIN ENROLLMENTS_TABLE e ON c.Course_Id = e.Course_Id
+    -> GROUP BY d.Department_ID, d.DEPARTMENTS_NAME;
++------------------+----------------+
+| DEPARTMENTS_NAME | Total_Students |
++------------------+----------------+
+| Computer Science |             11 |
+| Mathematics      |              2 |
++------------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 10:
+mysql> SELECT s.FIRST_NAME, s.LAST_NAME, c.Course_Name
+    -> FROM STUDENTS_TABLE s
+    -> INNER JOIN ENROLLMENTS_TABLE e ON s.Student_ID = e.Student_ID
+    -> INNER JOIN Course_TABLE c ON e.Course_Id = c.Course_Id;
++------------+-----------+---------------------+
+| FIRST_NAME | LAST_NAME | Course_Name         |
++------------+-----------+---------------------+
+| John       | Doe       | Introduction to SQL |
+| Ravi       | Patel     | Introduction to SQL |
+| Amit       | Shah      | Introduction to SQL |
+| Neha       | Mehta     | Introduction to SQL |
+| Karan      | Joshi     | Introduction to SQL |
+| Priya      | Desai     | Introduction to SQL |
+| Rahul      | Vyas      | Introduction to SQL |
+| Sneha      | Trivedi   | Introduction to SQL |
+| Jay        | Bhatt     | Introduction to SQL |
+| Pooja      | Dave      | Introduction to SQL |
+| Vivek      | Raval     | Introduction to SQL |
+| Jane       | Smith     | Data Structures     |
+| Ravi       | Patel     | Data Structures     |
++------------+-----------+---------------------+
+13 rows in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 11:
+mysql> SELECT s.FIRST_NAME, s.LAST_NAME, c.Course_Name
+    -> FROM STUDENTS_TABLE s
+    -> LEFT JOIN ENROLLMENTS_TABLE e ON s.Student_ID = e.Student_ID
+    -> LEFT JOIN Course_TABLE c ON e.Course_Id = c.Course_Id;
++------------+-----------+---------------------+
+| FIRST_NAME | LAST_NAME | Course_Name         |
++------------+-----------+---------------------+
+| John       | Doe       | Introduction to SQL |
+| Jane       | Smith     | Data Structures     |
+| Ravi       | Patel     | Introduction to SQL |
+| Ravi       | Patel     | Data Structures     |
+| Amit       | Shah      | Introduction to SQL |
+| Neha       | Mehta     | Introduction to SQL |
+| Karan      | Joshi     | Introduction to SQL |
+| Priya      | Desai     | Introduction to SQL |
+| Rahul      | Vyas      | Introduction to SQL |
+| Sneha      | Trivedi   | Introduction to SQL |
+| Jay        | Bhatt     | Introduction to SQL |
+| Pooja      | Dave      | Introduction to SQL |
+| Vivek      | Raval     | Introduction to SQL |
++------------+-----------+---------------------+
+13 rows in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 12:
+mysql> SELECT Student_ID, FIRST_NAME, LAST_NAME
+    -> FROM STUDENTS_TABLE
+    -> WHERE Student_ID IN (
+    ->   SELECT Student_ID FROM ENROLLMENTS_TABLE
+    ->   WHERE Course_Id IN (
+    ->     SELECT Course_Id FROM ENROLLMENTS_TABLE
+    ->     GROUP BY Course_Id
+    ->     HAVING COUNT(*) > 10
+    ->   )
+    -> );
++------------+------------+-----------+
+| Student_ID | FIRST_NAME | LAST_NAME |
++------------+------------+-----------+
+|          1 | John       | Doe       |
+|          3 | Ravi       | Patel     |
+|          4 | Amit       | Shah      |
+|          5 | Neha       | Mehta     |
+|          6 | Karan      | Joshi     |
+|          7 | Priya      | Desai     |
+|          8 | Rahul      | Vyas      |
+|          9 | Sneha      | Trivedi   |
+|         10 | Jay        | Bhatt     |
+|         11 | Pooja      | Dave      |
+|         12 | Vivek      | Raval     |
++------------+------------+-----------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 13:
+mysql> SELECT FIRST_NAME, LAST_NAME, YEAR(Enrollment_Date) AS Enrollment_Year
+    -> FROM STUDENTS_TABLE;
++------------+-----------+-----------------+
+| FIRST_NAME | LAST_NAME | Enrollment_Year |
++------------+-----------+-----------------+
+| John       | Doe       |            2022 |
+| Jane       | Smith     |            2021 |
+| Ravi       | Patel     |            2023 |
+| Amit       | Shah      |            2022 |
+| Neha       | Mehta     |            2022 |
+| Karan      | Joshi     |            2022 |
+| Priya      | Desai     |            2022 |
+| Rahul      | Vyas      |            2022 |
+| Sneha      | Trivedi   |            2022 |
+| Jay        | Bhatt     |            2022 |
+| Pooja      | Dave      |            2022 |
+| Vivek      | Raval     |            2022 |
++------------+-----------+-----------------+
+12 rows in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 14:
+mysql> SELECT CONCAT(First_Name, ' ', LAST_NAME) AS Full_Name
+    -> FROM Instructors_Table;
++---------------+
+| Full_Name     |
++---------------+
+| Alice Johnson |
+| Bob Lee       |
++---------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 15:
+mysql> SELECT Course_Id, Total_Students,
+    ->        SUM(Total_Students) OVER (ORDER BY Course_Id) AS Running_Total
+    -> FROM (
+    ->   SELECT Course_Id, COUNT(*) AS Total_Students
+    ->   FROM ENROLLMENTS_TABLE
+    ->   GROUP BY Course_Id
+    -> ) AS t;
++-----------+----------------+---------------+
+| Course_Id | Total_Students | Running_Total |
++-----------+----------------+---------------+
+|       101 |             11 |            11 |
+|       102 |              2 |            13 |
++-----------+----------------+---------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- QUERY 16:
+mysql> SELECT FIRST_NAME, LAST_NAME, Enrollment_Date,
+    ->   CASE
+    ->     WHEN Enrollment_Date < DATE_SUB(CURDATE(), INTERVAL 4 YEAR) THEN 'Senior'
+    ->     ELSE 'Junior'
+    ->   END AS Student_Level
+    -> FROM STUDENTS_TABLE;^A^C
+mysql>
